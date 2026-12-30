@@ -1,0 +1,119 @@
+apply plugin: 'com.android.application'
+
+// ============================================================================
+// legacy 桌面 · 3ce
+//
+// 这是一个**能独立运行的产品**，不是补丁：
+//   - 不引用原工程任何混淆类，不反射、不寄生；
+//   - 零 androidx，所有平台差异手写（与 legacy_branch 同样的自律）；
+//   - minSdk 23，目标就是 Android 6.0.1（API 23）起步；
+//   - v1 + v2 双签 —— Android 5 只认 v1，缺了装不上。
+//
+// 关于脱糖（2026-11-02 实测后关掉）：开 coreLibraryDesugaring 时产物有 **7 个 dex**，
+// 其中 classes6.dex 独占 2.59 MB —— 整个 desugar_jdk_libs，而我们全项目
+// 0 处用到 java.time / java.util.function / java.util.stream / List.of / Optional。
+// 在目标机（2 核、1.9 GB、无 zram）上这是纯负担：dex 越多 ART 启动时要校验的越多，
+// 常驻 PSS 也跟着涨。全部关掉后回到单 dex。
+// 以后真要用 java.time（比如农历那张表）再开，别提前背上。
+// ============================================================================
+
+/*
+ * 产物正式改名：aomcarfiled-v3.apk（用户 2026-12-18「打包apk正式改名为aomcarfiled-v3」）。
+ * 之前叫 legacy-home-m<N>-release.apk，是"legacy_home"时代的文件名；工程早就改名
+ * cn.aomcarfiled，只有产物名还留着旧称呼 —— 交付和装机时最容易拿错包。
+ * debug 留 -debug 后缀，避免两种构建产物同名互相覆盖。
+ */
+android.applicationVariants.all { variant ->
+    variant.outputs.all { output ->
+        output.outputFileName = variant.buildType.name == 'release'
+                ? 'aomcarfiled-free.apk' : 'aomcarfiled-free-debug.apk'
+    }
+}
+
+android {
+    namespace 'cn.aomcarfiled'
+    compileSdk 33
+    // m347：显式钉住 Build Tools。AGP 7.4.2 的默认值是 30.0.3，而 build_env 里只装了
+    // 33.0.2 —— 原机器恰好有 30.0.3 所以没暴露，换一台机器就报
+    // 「Failed to find Build Tools revision 30.0.3」，连 configure 阶段都过不去。
+    // 钉成 33.0.2 与 compileSdk 同档；实测用 33.0.2 打出的 release 包与原
+    // dist 包逐条目 SHA256 一致，说明这个升级对产物零影响。
+    buildToolsVersion "33.0.2"
+
+    defaultConfig {
+        applicationId "cn.aomcarfiled.free"
+        // m587：包名整体改到 cn.aomcarfiled（原 cn.wayecai.leghome）。
+        // namespace 与 applicationId 必须同一个值：Manifest 里的组件名全是相对写法
+        // （.HomeActivity 等），而相对名按「manifest package = applicationId」展开；
+        // 两者不一致时 HOME 那条入口会解析到 cn.aomcarfiled.HomeActivity 而类在旧包里，
+        // 桌面直接启动失败。改包名时这两个值要一起改，不能只改一个。
+        // 目标机是 Android 6.0.1（API 23，哈佛 H6 远峰 j6headunit，1280x720@160dpi）。
+        // 21/22 的兼容分支不再背：lint 以 23 为基线，所有 >23 的 API 调用都会被点名。
+        minSdk 23
+        targetSdk 33
+        versionCode 693
+        versionName "0.4.0-free-m777"
+        // 不分包：关掉脱糖之后只有 1 个 dex（约 300 KB），离 64K 方法上限很远
+        multiDexEnabled false
+    }
+
+    signingConfigs {
+        // Android 5/6 不认 v2/v3，必须同时出 v1。
+        // 开源仓库不包含私钥；本地构建时可通过 local.properties 或环境变量配置：
+        //   KEYSTORE_PATH / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD
+        def ksProps = new Properties()
+        def localFile = rootProject.file("local.properties")
+        if (localFile.exists()) {
+            localFile.withInputStream { ksProps.load(it) }
+        }
+        def ksPath = System.getenv("KEYSTORE_PATH") ?: ksProps.getProperty("KEYSTORE_PATH")
+        def ksFile = ksPath ? file(ksPath) : file("${rootDir}/keystore/legacy.jks")
+        if (ksFile.exists()) {
+            legacy {
+                storeFile ksFile
+                storePassword System.getenv("KEYSTORE_PASSWORD") ?: ksProps.getProperty("KEYSTORE_PASSWORD", "")
+                keyAlias System.getenv("KEY_ALIAS") ?: ksProps.getProperty("KEY_ALIAS", "legacy")
+                keyPassword System.getenv("KEY_PASSWORD") ?: ksProps.getProperty("KEY_PASSWORD", "")
+                enableV1Signing true
+                enableV2Signing true
+            }
+        }
+    }
+
+    compileOptions {
+        // 关掉脱糖：见文件头说明。注意"闭包脱糖"（D8 对 lambda 的处理）不受影响，
+        // 关掉的只是 JDK 类库那 2.6 MB。
+        coreLibraryDesugaringEnabled false
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            if (signingConfigs.findByName('legacy') != null) {
+                signingConfig signingConfigs.legacy
+            }
+        }
+        release {
+            // m146/free：R8 裁剪 + 名字混淆（保留 -dontoptimize，不重排字节码）
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'),
+                    'proguard-rules.pro'
+            if (signingConfigs.findByName('legacy') != null) {
+                signingConfig signingConfigs.legacy
+            }
+        }
+    }
+
+    lintOptions {
+        // 本工程会刻意给低版本 API 写回退分支，NewApi 误报不阻断构建
+        abortOnError false
+    }
+}
+
+dependencies {
+    // 故意为空：零第三方依赖是这个工程的立身之本。
+    // 需要 JDK 类库脱糖时再把 coreLibraryDesugaring 加回来（见文件头）。
+}

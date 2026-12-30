@@ -1,0 +1,66 @@
+{
+  "checks": {
+    "left-narrow-3-settings-hit": true,
+    "left-narrow-3-apps-button": true,
+    "left-narrow-4-settings-hit": true,
+    "left-narrow-4-apps-button": true,
+    "left-narrow-6-settings-hit": true,
+    "left-narrow-6-apps-button": true,
+    "left-standard-6-settings-hit": true,
+    "left-standard-6-apps-button": true,
+    "right-standard-4-settings-hit": true,
+    "right-standard-4-apps-button": true,
+    "right-narrow-6-settings-hit": true,
+    "right-narrow-6-apps-button": true
+  },
+  "geometry": {
+    "left-narrow-3": {
+      "dockHeight": 601,
+      "secondCell": [
+        45.5,
+        346.0
+      ],
+      "slotPitch": 175.83333333333334
+    },
+    "left-narrow-4": {
+      "dockHeight": 601,
+      "secondCell": [
+        45.5,
+        280.0625
+      ],
+      "slotPitch": 131.875
+    },
+    "left-narrow-6": {
+      "dockHeight": 601,
+      "secondCell": [
+        45.5,
+        214.125
+      ],
+      "slotPitch": 87.91666666666667
+    },
+    "left-standard-6": {
+      "dockHeight": 580,
+      "secondCell": [
+        56.0,
+        220.6875
+      ],
+      "slotPitch": 81.79166666666667
+    },
+    "right-standard-4": {
+      "dockHeight": 699,
+      "secondCell": [
+        1224.0,
+        326.65625
+      ],
+      "slotPitch": 152.4375
+    },
+    "right-narrow-6": {
+      "dockHeight": 699,
+      "secondCell": [
+        1234.5,
+        238.625
+      ],
+      "slotPitch": 104.25
+    }
+  }
+}

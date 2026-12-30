@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 315872,
+  "debugSHA256": "7A7358DCFB293657EDCD76A028C7885E5096AC22CE94C6C048DBE60E65E5AA0F",
+  "selfcheckSummaries": [
+    "11-09 09:55:58.809 13319 13319 I leghome.SelfCheck: SUMMARY 97 通过 / 0 失败"
+  ],
+  "checks": {
+    "inline-visible": true,
+    "inline-pick-saved": true,
+    "inline-stays-on-page": true,
+    "dashboard-reachable": true,
+    "empty-return-category-removed": true,
+    "accessibility-in-permissions": true,
+    "accessibility-system-settings": true
+  },
+  "testPreferenceDifferences": [
+    "split_row_w_l",
+    "layout_preset_l",
+    "settings_tab"
+  ],
+  "restoredPreferenceDifferences": [],
+  "crashBufferEmpty": true,
+  "releaseRebuilt": false
+}

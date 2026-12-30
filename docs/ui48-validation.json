@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 320095,
+  "sha256": "6AB17983A9BA0C231980BC61FF422AA79890E12CAF49894F7DEEB88303DE2783",
+  "selfcheckPassed": 97,
+  "selfcheckFailed": 0,
+  "checks": {
+    "renamed-subpage": true,
+    "no-text-color-settings": true,
+    "slider-visible": true,
+    "quick-six-percentages": true,
+    "quick-15-persisted": true,
+    "quick-100-persisted": true,
+    "slider-intermediate-percent": true,
+    "final-quick-15": true,
+    "final-quick-100": true,
+    "final-slider-saved": true,
+    "final-renamed-page": true,
+    "final-slider-description-40": true,
+    "day-home-skip-neutral": true,
+    "day-home-play-theme": true,
+    "day-garden-skip-neutral": true,
+    "day-garden-play-theme": true,
+    "night-home-skip-neutral": true,
+    "night-home-play-theme": true,
+    "night-garden-skip-neutral": true,
+    "night-garden-play-theme": true
+  },
+  "differencesFromEarlyPreferenceSnapshot": [
+    "widget_alpha"
+  ],
+  "restoreNote": "The early snapshot had widget_alpha=70; first pre-interaction settings screenshot shows 30 before our tests. Restored latest observed pre-test value 30, night_mode and settings_tab from original snapshot; preserved all other current values.",
+  "restoredWidgetAlpha": 30,
+  "crashBufferUnchangedFromBaseline": true,
+  "applicationCrashCount": 0,
+  "releaseRebuilt": false,
+  "scope": "MuMu Android 12L, no audio transport commands or real-car validation.",
+  "sliderSavedValue": 40
+}

@@ -1,0 +1,102 @@
+{
+  "version": 2,
+  "keyword": "{artist} {title}",
+  "durToleranceMs": 3000,
+  "sources": [
+    {
+      "id": "netease",
+      "label": "网易云",
+      "enabled": true,
+      "search": {
+        "url": "https://music.163.com/api/search/get/web?type=1&limit=8&s={kw}",
+        "items": "result.songs",
+        "id": "id",
+        "title": "name",
+        "artist": "artists.0.name",
+        "duration": "duration",
+        "durationUnit": "ms"
+      },
+      "lyric": {
+        "url": "https://music.163.com/api/song/lyric?id={id}&lv=1&kv=1&tv=-1",
+        "lrc": "lrc.lyric",
+        "type": "text"
+      }
+    },
+    {
+      "id": "kugou",
+      "label": "酷狗",
+      "enabled": true,
+      "search": {
+        "url": "http://mobilecdn.kugou.com/api/v3/search/song?format=json&keyword={kw}&page=1&pagesize=8",
+        "items": "data.info",
+        "id": "hash",
+        "title": "songname",
+        "artist": "singername",
+        "duration": "duration",
+        "durationUnit": "s"
+      },
+      "lyric": {
+        "versions": {
+          "url": "https://krcs.kugou.com/search?ver=1&man=yes&client=mobi&keyword=&duration=&hash={id}",
+          "items": "candidates",
+          "id": "id",
+          "title": "song",
+          "artist": "singer",
+          "extra": "accesskey"
+        },
+        "download": {
+          "url": "https://krcs.kugou.com/download?ver=1&client=mobi&fmt=lrc&id={vid}&accesskey={vextra}",
+          "lrc": "content",
+          "type": "base64"
+        }
+      }
+    },
+    {
+      "id": "qq",
+      "label": "QQ",
+      "enabled": true,
+      "search": {
+        "url": "https://c.y.qq.com/soso/fcgi-bin/client_search_cp?w={kw}&format=json&n=8",
+        "items": "data.song.list",
+        "id": "songmid",
+        "title": "songname",
+        "artist": "singer.0.name",
+        "duration": "interval",
+        "durationUnit": "s"
+      },
+      "lyric": {
+        "url": "https://c.y.qq.com/lyric/fcgi-bin/fcg_query_lyric_new.fcg?songmid={id}&g_tk=5381&format=json",
+        "headers": { "Referer": "https://y.qq.com/" },
+        "lrc": "lyric",
+        "type": "base64"
+      }
+    },
+    {
+      "id": "kuwo",
+      "label": "酷我",
+      "enabled": false,
+      "note": "search 可用但 getlrc 词端点已废弃（真 id 也返回 HTML），整源禁用。端点复活后 enabled 改 true 即可，不用改代码。",
+      "search": {
+        "url": "http://search.kuwo.cn/r.s?all={kw}&ft=music&item=10&pn=0&rn=8&rformat=json&encoding=utf8",
+        "items": "abslist",
+        "id": "MUSICRID",
+        "idStrip": "MUSIC_",
+        "title": "SONGNAME",
+        "artist": "ARTIST",
+        "duration": "DURATION",
+        "durationUnit": "s"
+      },
+      "lyric": {
+        "url": "http://m.kuwo.cn/newh5/singsong/getlrc?musicId={id}",
+        "lrc": "lrclist",
+        "type": "lrclist"
+      }
+    },
+    {
+      "id": "qishui",
+      "label": "汽水",
+      "enabled": false,
+      "note": "无公开稳定接口。拿到端点后照上面几家的字段填 search/lyric、enabled 改 true 即可——改规则不改代码，这正是规则外置的意义。"
+    }
+  ]
+}

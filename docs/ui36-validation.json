@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-09",
+  "selfcheck": "97 PASS / 0 FAIL",
+  "debugBytes": 315404,
+  "sha256": "B25BA3BB1131B2E5B49D473C3350C4FFBDC9E3EBC1A455885A6A50510BDB281E",
+  "verified": [
+    "Dock position width count independent rows and sheets",
+    "Position right changes only dock_side",
+    "Width standard changes only dock_size",
+    "Count menu opened without selecting or deleting apps",
+    "Layout category renamed and duplicate default entry removed",
+    "Other display default entry preserved"
+  ],
+  "differencesBeforeRestore": [
+    "dock_size",
+    "dock_side",
+    "settings_tab"
+  ],
+  "differencesAfterRestore": [],
+  "crashBufferEmpty": true,
+  "releaseRebuilt": false
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-09",
+  "scope": "read-only documentation reconciliation; no build, install, UI regression or preference change",
+  "device": "127.0.0.1:7555 online; installed APK pulled and matches current debug",
+  "debugSignatureVerification": {
+    "minSdk": 23,
+    "v1": true,
+    "v2": true
+  },
+  "files": [
+    {
+      "path": "dist/legacy-home-m3-debug.apk",
+      "bytes": 316246,
+      "sha256": "C03D2D748745FB4297804A7008016DFAE8CB1A8012849065538292A648521DD4",
+      "dex": [
+        "classes.dex"
+      ]
+    },
+    {
+      "path": "dist/legacy-home-m7-release.apk",
+      "bytes": 256424,
+      "sha256": "E445D6E6BDE8E44E73E29C58FF1A4C545C43573E405C5753768C9510FFCAA56B",
+      "dex": [
+        "classes.dex"
+      ]
+    },
+    {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 316246,
+      "sha256": "C03D2D748745FB4297804A7008016DFAE8CB1A8012849065538292A648521DD4",
+      "dex": [
+        "classes.dex"
+      ]
+    },
+    {
+      "path": "build/handoff-installed-current.apk",
+      "bytes": 316246,
+      "sha256": "C03D2D748745FB4297804A7008016DFAE8CB1A8012849065538292A648521DD4",
+      "dex": [
+        "classes.dex"
+      ]
+    }
+  ],
+  "historical3ccRegression": {
+    "bytes": 317081,
+    "gestures": "7/7",
+    "pages": "4/4",
+    "selfcheck": "97/0",
+    "notCurrentDebug": true
+  }
+}

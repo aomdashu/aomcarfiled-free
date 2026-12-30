@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-09",
+  "optionsSeconds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    15,
+    30
+  ],
+  "selectedAndVerifiedSeconds": [
+    1,
+    30,
+    0
+  ],
+  "selfcheck": "97 PASS / 0 FAIL",
+  "prefsDifferencesAfterRestore": [],
+  "crashBufferEmpty": true,
+  "debugBytes": 315413,
+  "debugSHA256": "F1E3E3B0DEFEB1CA360D565956F165525798BFFD5AAE50C261C254EB8356C895",
+  "scope": "menu options and persistence; no change to debounce strategy; release not rebuilt"
+}

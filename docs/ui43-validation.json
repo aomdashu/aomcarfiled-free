@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 315966,
+  "sha256": "0D274A87247959474FD4804DF72A44E865E35777EF7E3D2884C20A2B84DD67C4",
+  "selfcheckSummaries": [
+    "11-09 11:12:59.400 15032 15032 I leghome.SelfCheck: SUMMARY 97 通过 / 0 失败"
+  ],
+  "checks": {
+    "map-contains-mode-delay-association": true,
+    "wallpaper-darkening-not-in-map": true,
+    "wallpaper-keeps-darkening": true,
+    "mode-delay-removed-from-wallpaper": true,
+    "music-retains-lyrics-no-mode": true,
+    "mode-panel-opened": true,
+    "delay-panel-opened": true
+  },
+  "restoredPreferenceDifferences": [
+    "strip_on"
+  ],
+  "crashBufferEmpty": true,
+  "releaseRebuilt": false,
+  "preferenceNote": "测试后仅恢复本轮设置页选中项；昼夜及壁纸偏好未变化。比对另见strip_on差异，其来源未确认，保留当前值，不覆盖无关设置。"
+}

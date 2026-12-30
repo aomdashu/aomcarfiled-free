@@ -1,0 +1,8 @@
+{
+  "status": "unavailable",
+  "reason": "ADB returned error closed and device offline during handoff read-only capture",
+  "prefsComparison": "not reliable and not asserted",
+  "crashStatus": "not asserted",
+  "deviceStateRestored": "not asserted for 3ca",
+  "note": "Use 3bz-restored-state only as historical evidence; reconnect then recapture before further UI tests"
+}

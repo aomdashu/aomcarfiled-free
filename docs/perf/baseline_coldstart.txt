@@ -1,0 +1,3 @@
+11-17 00:48:39.448  1299  1316 I ActivityTaskManager: Displayed cn.wayecai.leghome/.HomeActivity: +387ms
+11-17 00:48:43.315  1299  1316 I ActivityTaskManager: Displayed cn.wayecai.leghome/.HomeActivity: +376ms
+11-17 00:48:47.132  1299  1316 I ActivityTaskManager: Displayed cn.wayecai.leghome/.HomeActivity: +364ms

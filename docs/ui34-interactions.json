@@ -1,0 +1,12 @@
+{
+  "display-font": true,
+  "connections": true,
+  "maintenance": true,
+  "automation-removed": true,
+  "garden-app-button": true,
+  "drawer-back-to-garden": true,
+  "garden-left-exit": true,
+  "garden-short-return": true,
+  "garden-cancel": true,
+  "garden-left-exit-after-cancel": true
+}

@@ -1,0 +1,35 @@
+{
+  "before": {
+    "mapRect": [
+      96,
+      5,
+      893,
+      715
+    ],
+    "actualWindow": [
+      96,
+      5,
+      797,
+      710
+    ],
+    "fits": true
+  },
+  "after": {
+    "mapRect": [
+      96,
+      5,
+      836,
+      715
+    ],
+    "actualWindow": [
+      96,
+      5,
+      740,
+      710
+    ],
+    "fits": true
+  },
+  "dividerMovedMap": true,
+  "appsButtonWithLiveMapOpens": true,
+  "note": "Initial rightward drag started at ratio upper limit .68; leftward drag verified actual resizing."
+}

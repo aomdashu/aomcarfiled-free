@@ -1,0 +1,32 @@
+== legacy 桌面 运行记录报告 ==
+time=11-11 15:46:12.134
+version=0.4.0-mce
+device=vivo V2245A sdk=32 board=V2245A
+uptime=454min
+pss_now=97529KB
+total_mem=5949MB avail=4768MB
+
+---- runtime.log ----
+11-11 15:34:09.007 start v0.4.0-mce sdk=32 vivo V2245A
+11-11 15:34:09.045 ac HomeActivity
+11-11 15:35:00.070 ac SettingsActivity
+11-11 15:35:32.404 export-tap
+11-11 15:35:32.423 export /storage/emulated/0/Android/data/cn.wayecai.leghome/files/leghome_runtime_report.txt
+11-11 15:40:23.788 start v0.4.0-mce sdk=32 vivo V2245A
+11-11 15:40:23.819 ac HomeActivity
+11-11 15:43:02.040 start v0.4.0-mce sdk=32 vivo V2245A
+11-11 15:43:02.068 ac HomeActivity
+11-11 15:43:05.095 ac SettingsActivity
+11-11 15:43:11.613 export-tap
+11-11 15:43:11.638 export /storage/emulated/0/Android/data/cn.wayecai.leghome/files/leghome_runtime_report.txt
+11-11 15:44:02.558 start v0.4.0-mce sdk=32 vivo V2245A
+11-11 15:44:02.591 ac HomeActivity
+11-11 15:44:05.615 ac SettingsActivity
+11-11 15:44:12.133 export-tap
+11-11 15:44:12.150 export /storage/emulated/0/Android/data/cn.wayecai.leghome/files/leghome_runtime_report.txt
+11-11 15:45:31.513 start v0.4.0-mce sdk=32 vivo V2245A
+11-11 15:45:31.545 ac HomeActivity
+11-11 15:46:01.002 frame n=10 avg=0.1ms max=0.3ms slow8=0 slow16=0
+11-11 15:46:01.170 frame n=10 avg=0.1ms max=0.2ms slow8=0 slow16=0
+11-11 15:46:05.620 ac SettingsActivity
+11-11 15:46:12.133 export-tap

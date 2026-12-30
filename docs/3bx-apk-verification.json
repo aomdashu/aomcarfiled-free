@@ -1,0 +1,50 @@
+[
+  {
+    "apk": "dist/legacy-home-m3-debug.apk",
+    "bytes": 259913,
+    "sha256": "999CF1F281F157E6CA77656C30B838770D4F52DF6D9927AA41434D5030EE844D",
+    "dex": [
+      "classes.dex"
+    ],
+    "signature": [
+      "Verifies",
+      "Verified using v1 scheme (JAR signing): true",
+      "Verified using v2 scheme (APK Signature Scheme v2): true",
+      "Verified using v3 scheme (APK Signature Scheme v3): false",
+      "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+      "Verified using v4 scheme (APK Signature Scheme v4): false",
+      "Verified for SourceStamp: false",
+      "Number of signers: 1",
+      "WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/."
+    ],
+    "manifest": [
+      "package: name='cn.wayecai.leghome' versionCode='3' versionName='0.3.0-m3' platformBuildVersionName='13' platformBuildVersionCode='33' compileSdkVersion='33' compileSdkVersionCodename='13'",
+      "sdkVersion:'23'",
+      "targetSdkVersion:'33'"
+    ]
+  },
+  {
+    "apk": "dist/legacy-home-m7-release.apk",
+    "bytes": 211655,
+    "sha256": "C5707B27CD440AD18B7CA8BD173F56A2263F6B0E98659C1ABA922E9D075E4E18",
+    "dex": [
+      "classes.dex"
+    ],
+    "signature": [
+      "Verifies",
+      "Verified using v1 scheme (JAR signing): true",
+      "Verified using v2 scheme (APK Signature Scheme v2): true",
+      "Verified using v3 scheme (APK Signature Scheme v3): false",
+      "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+      "Verified using v4 scheme (APK Signature Scheme v4): false",
+      "Verified for SourceStamp: false",
+      "Number of signers: 1",
+      "WARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/."
+    ],
+    "manifest": [
+      "package: name='cn.wayecai.leghome' versionCode='3' versionName='0.3.0-m3' platformBuildVersionName='13' platformBuildVersionCode='33' compileSdkVersion='33' compileSdkVersionCodename='13'",
+      "sdkVersion:'23'",
+      "targetSdkVersion:'33'"
+    ]
+  }
+]

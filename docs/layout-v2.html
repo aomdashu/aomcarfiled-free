@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>legacy 桌面 · 主屏版式方案 v2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #06080b; color: #e9edf4; padding: 40px 32px 90px;
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { width: 922px; margin: 0 auto; }
+
+  .hd { margin-bottom: 44px; border-bottom: 1px solid #171c26; padding-bottom: 26px; }
+  .hd h1 { font-size: 26px; font-weight: 600; letter-spacing: .3px; }
+  .hd p { margin-top: 10px; font-size: 13.5px; line-height: 1.85; color: #77808f; max-width: 800px; }
+  .hd code { color: #8ba7d0; background: #131824; padding: 1px 5px; border-radius: 3px; font-size: 12.5px; }
+
+  .sec { margin-bottom: 62px; }
+  .cap { display: flex; align-items: baseline; gap: 11px; margin-bottom: 15px; }
+  .tag {
+    font-size: 11px; font-weight: 700; letter-spacing: .8px; padding: 3px 9px;
+    border-radius: 4px; background: #1b2432; color: #7ba3db; flex: none;
+  }
+  .cap h2 { font-size: 18px; font-weight: 600; }
+  .cap .sd { font-size: 13px; color: #5f6877; margin-left: auto; }
+
+  .frame { width: 922px; height: 518px; overflow: hidden; border-radius: 14px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+  .scr {
+    width: 1280px; height: 720px; position: relative; transform: scale(.72);
+    transform-origin: top left; overflow: hidden;
+  }
+
+  .notes { margin-top: 17px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .nt { background: #0d1118; border: 1px solid #171d28; border-radius: 9px; padding: 13px 15px; }
+  .nt b { display: block; font-size: 11.5px; letter-spacing: .5px; margin-bottom: 7px; }
+  .nt p { font-size: 12.5px; line-height: 1.75; color: #79828f; }
+  .g .nt b { color: #4fbf8b; }
+  .r .nt b { color: #d98a5a; }
+  .b .nt b { color: #7ba3db; }
+
+  /* ---------- 共享部件 ---------- */
+  .dock {
+    position: absolute; left: 0; top: 0; width: 96px; height: 720px;
+    background: #0c1016; border-right: 1px solid #181e2a;
+    display: flex; flex-direction: column; align-items: center; padding-top: 60px; gap: 24px;
+  }
+  .ic { width: 60px; height: 60px; border-radius: 15px; flex: none; }
+  .lbl { font-size: 10.5px; color: #616a7b; text-align: center; margin-top: -18px; letter-spacing: .2px; }
+  .grid9 { display: grid; grid-template-columns: repeat(3, 13px); gap: 6px; margin-top: 6px; }
+  .grid9 i { width: 13px; height: 13px; border-radius: 50%; background: #39414f; display: block; }
+  .sbar { position: absolute; right: 26px; top: 17px; font-size: 13.5px; color: #666f80; letter-spacing: .3px; }
+  .sbar span { margin-left: 20px; }
+
+  .card { position: absolute; background: #151a24; border: 1px solid #202734; border-radius: 20px; }
+
+  /* ---------- 方案 C：边缘仪表 ---------- */
+  .c-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(1200px 620px at 46% 46%, #161d29 0%, #0b0e14 62%, #080a0f 100%);
+  }
+  .c-halo {
+    position: absolute; left: 210px; top: 96px; width: 700px; height: 540px;
+    border: 1px dashed #212936; border-radius: 26px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: #39424f; letter-spacing: 2px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 22px;
+    border-radius: 23px; background: #4c9aff; color: #06101f; font-size: 15px; font-weight: 600;
+  }
+  .ghost {
+    display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px;
+    border-radius: 22px; border: 1px solid #2a3242; color: #9aa4b4; font-size: 14px;
+  }
+  .chipline { display: flex; gap: 10px; }
+  .chip {
+    height: 34px; padding: 0 15px; border-radius: 17px; background: #12171f;
+    border: 1px solid #1e2532; display: flex; align-items: center; gap: 8px; font-size: 12.5px;
+  }
+  .chip em { color: #5c6575; font-style: normal; font-size: 11px; }
+  .chip b { color: #cfd7e4; font-weight: 500; }
+
+  /* ---------- 方案 B：上下分栏仪表盘 ---------- */
+  .flat { display: flex; align-items: center; justify-content: center; gap: 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hd">
+    <h1>主屏版式方案 · v2</h1>
+    <p>
+      三版不是同一套东西的微调，是三个不同的架构取向：<b>C 为地图让路</b>、<b>B 密度优先</b>、<b>A 保守修复</b>。
+      共同前提：车机 1280×720@160dpi（1dp = 1px），左侧 96px 应用坞，深色低饱和底色。<br>
+      根因说明：现行几何是 <code>sh = (h − gap×(n−1)) / n</code> 硬等分，格子高度与内容无关 —— 所以“每张卡都漏一半”是几何问题，不是组件画得不好。
+    </p>
+  </div>
+
+  <div style="background:#14120f; border:1px solid #2e2620; border-left:3px solid #d98a5a; border-radius:10px; padding:20px 24px; margin-bottom:50px;">
+    <div style="font-size:11.5px; letter-spacing:1.4px; color:#d98a5a; margin-bottom:13px;">硬 约 束 · 地 图 区 域 是 别 人 的 窗 口</div>
+    <p style="font-size:13.5px; line-height:1.95; color:#a9b1be;">
+      <b style="color:#e8ecf2;">先说结论（先前那条归因已作废）：</b>地图能精确铺满整块，之前看到的「内缩 176×82」是我们的 bug ——
+      高德把广播里的 <code style="color:#c9a07a;">w/h</code> 当<b>右/下边界</b>用（即 <code>Rect(left,top,right,bottom)</code>），
+      我们按宽高发了。改发右/下边界后，窗口帧与地图位逐像素相等：
+      <code style="color:#c9a07a;">mFrame=[175,81][682,692]</code>。所以「框大图小」不是高德的限制，而是协议字段理解错。<br><br>
+      真正的约束在别处：<b style="color:#e8ecf2;">那块区域是另一个进程的系统级浮窗，层级压在桌面所有窗口之上。</b>
+      <b style="color:#e8ecf2;">两条具体后果：</b>
+      ① 区域内<b style="color:#e8ecf2;">不能放任何需要点击的内容</b> —— 点按和长按都被高德吃掉，我们连"长按地图位出菜单"都做不到，
+      地图的设置入口必须挪到桌面菜单里；
+      ② 我们的自绘浮层（菜单）会被地图<b style="color:#e8ecf2;">盖掉大半</b>（实测面板 [360,122][920,598] vs 地图 [28,81][798,692]），
+      所以开菜单时得先让地图收起，关掉再叫回来。<br><br>
+      另外：地图区域的大小<b>可以调</b>，调法就是拖分隔条上那根小白条 —— 拖动中按 90ms 节流重发贴位广播，
+      地图跟着手指走（实测 900ms 内 11 次上报，宽度单调 670→577）。
+    </p>
+  </div>
+
+  <!-- ============ C ============ -->
+  <div class="sec">
+    <div class="cap">
+      <span class="tag">方案 C</span>
+      <h2>边缘仪表 · 为地图让路</h2>
+      <span class="sd">中央 55% 面积留给悬浮地图</span>
+    </div>
+    <div class="frame">
+      <div class="scr" style="background:#080a0f;">
+        <div class="c-bg"></div>
+
+        <!-- 地图落点：无框融合底色，尺寸由高德决定（设计参考线，实现时不存在） -->
+        <div class="c-halo">地 图 落 点 · 尺 寸 由 高 德 决 定</div>
+
+        <!-- 左上：巨大的时间 -->
+        <div style="position:absolute; left:120px; top:112px;">
+          <div style="font-size:112px; font-weight:200; line-height:.92; letter-spacing:-4px; color:#f4f7fc;">19:45</div>
+          <div style="margin-top:20px; font-size:15px; color:#79839a; letter-spacing:.6px;">周一 · 11月2日 · 九月廿四</div>
+          <div style="margin-top:7px; font-size:15px; color:#4d5666; letter-spacing:.6px;">晚上好，路上顺利</div>
+        </div>
+
+        <!-- 右上：天气 -->
+        <div style="position:absolute; right:44px; top:104px; text-align:right;">
+          <div style="font-size:64px; font-weight:250; line-height:1; color:#e8eef8;">19<span style="font-size:30px; color:#8f99ab;">°</span></div>
+          <div style="margin-top:10px; font-size:13.5px; color:#79839a;">晴 · 上海</div>
+          <div style="margin-top:5px; font-size:12.5px; color:#4d5666;">体感 18° · 空气 良</div>
+        </div>
+
+        <!-- 右侧中部：媒体（无卡片框） -->
+        <div style="position:absolute; right:44px; top:262px; display:flex; align-items:center; gap:14px;">
+          <div style="text-align:right;">
+            <div style="font-size:15px; color:#dfe6f1;">晴天</div>
+            <div style="margin-top:4px; font-size:12.5px; color:#5c6575;">周杰伦 · 叶惠美</div>
+          </div>
+          <div style="width:56px; height:56px; border-radius:10px; background:linear-gradient(135deg,#2a3346,#1a2130); border:1px solid #2c3546;"></div>
+        </div>
+
+        <!-- 右下：导航入口 + 组件条 -->
+        <div style="position:absolute; right:44px; bottom:74px; display:flex; flex-direction:column; align-items:flex-end; gap:16px;">
+          <div class="ghost">回家 · 12.4 km</div>
+          <div class="pill">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1.5 14.5 14 8 11 1.5 14 8 1.5Z" fill="#06101f"/></svg>
+            开始导航
+          </div>
+        </div>
+
+        <!-- 左下：组件条 -->
+        <div style="position:absolute; left:120px; bottom:74px;" class="chipline">
+          <div class="chip"><em>车速</em><b>0 km/h</b></div>
+          <div class="chip"><em>内存</em><b>58%</b></div>
+          <div class="chip"><em>GPS</em><b>9 星</b></div>
+        </div>
+
+        <!-- 坞 -->
+        <div class="dock">
+          <div class="ic" style="background:linear-gradient(150deg,#5b8dfa,#3d6fd6);"></div>
+          <div class="ic" style="background:linear-gradient(150deg,#3b424f,#2a3038);"></div>
+          <div class="ic" style="background:linear-gradient(150deg,#2f7ef0,#1f5cc0);"></div>
+          <div class="ic" style="background:linear-gradient(150deg,#e05c7a,#b23a58);"></div>
+          <div class="grid9"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="sbar"><span>14 K/s</span><span>99%</span></div>
+      </div>
+    </div>
+    <div class="notes b">
+      <div class="nt"><b>解决什么</b><p>中央只放地图、不放任何我们自己的控件：那一块是别的进程的浮窗，点按长按都归它，桌面退成「仪表层」正好各管一摊。</p></div>
+      <div class="nt"><b>放弃什么</b><p>没有卡片框、没有四宫格、没有格子折叠。版式从「容器装组件」变成「信息浮在背景上」。</p></div>
+      <div class="nt"><b>代价</b><p>组件不能再随便加 —— 位置是设计死的槽（时间/天气/媒体/导航/芯片条），加组件要改版式。这是最大的一笔债。</p></div>
+    </div>
+  </div>
+
+  <!-- ============ B ============ -->
+  <div class="sec">
+    <div class="cap">
+      <span class="tag">方案 B</span>
+      <h2>上下分栏 · 仪表盘</h2>
+      <span class="sd">上地图 + 下四卡，密度最高</span>
+    </div>
+    <div class="frame">
+      <div class="scr" style="background:#0a0d12;">
+        <!-- 地图位：无框，融合底色 -->
+        <div style="position:absolute; left:120px; top:56px; width:1136px; height:368px;">
+          <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+            <svg width="28" height="28" viewBox="0 0 16 16" fill="none" style="opacity:.55;"><path d="M8 1.6c2.5 0 4.5 2 4.5 4.5 0 3.2-4.5 7.4-4.5 7.4S3.5 9.3 3.5 6.1C3.5 3.6 5.5 1.6 8 1.6Z" stroke="#4c9aff" stroke-width="1.2"/><circle cx="8" cy="6" r="1.5" fill="#4c9aff"/></svg>
+            <div style="font-size:15px; color:#707a8c;">点一下打开高德地图</div>
+            <div style="font-size:12.5px; color:#414956;">长按这里 · 换地图 / 开悬浮权限</div>
+          </div>
+          <div style="position:absolute; left:0; top:0; width:960px; height:286px; border:1px dashed #242c3a; border-radius:6px; display:flex; align-items:flex-end; padding:8px 10px; font-size:10.5px; color:#39424f; letter-spacing:1px;">地图实际落点（偏扁，横向）</div>
+        </div>
+
+        <!-- 四卡 -->
+        <!-- 1 时钟 -->
+        <div class="card" style="left:120px; top:440px; width:272px; height:264px; padding:24px;">
+          <div style="font-size:13px; color:#5c6575; letter-spacing:.5px;">周一 11月2日</div>
+          <div style="font-size:54px; font-weight:250; line-height:1.05; margin-top:14px; letter-spacing:-1.5px; color:#f2f6fc;">19:45</div>
+          <div style="position:absolute; left:24px; bottom:24px; right:24px;">
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:9px;">
+              <span style="color:#8b95a6;">晚上好</span><span style="color:#5c6575;">今日 82%</span>
+            </div>
+            <div style="height:4px; border-radius:2px; background:#232b39;">
+              <div style="width:82%; height:4px; border-radius:2px; background:#4c9aff;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 农历 -->
+        <div class="card" style="left:408px; top:440px; width:272px; height:264px; padding:24px;">
+          <div style="font-size:13px; color:#5c6575; letter-spacing:.5px;">农历</div>
+          <div style="font-size:38px; line-height:1.1; margin-top:16px; color:#f2f6fc; letter-spacing:1px;">九月廿四</div>
+          <div style="font-size:13px; color:#77808f; margin-top:12px;">丙午年 · 马</div>
+          <div style="position:absolute; left:24px; bottom:24px; font-size:12.5px; color:#4d5666;">宜 出行 · 忌 动土</div>
+        </div>
+
+        <!-- 3 媒体 -->
+        <div class="card" style="left:696px; top:440px; width:272px; height:264px; padding:24px;">
+          <div style="font-size:13px; color:#5c6575; letter-spacing:.5px;">正在播放</div>
+          <div style="display:flex; gap:14px; margin-top:16px; align-items:center;">
+            <div style="width:64px; height:64px; border-radius:12px; background:linear-gradient(135deg,#2a3346,#1a2130); border:1px solid #2c3546; flex:none;"></div>
+            <div>
+              <div style="font-size:15px; color:#e6ecf6;">晴天</div>
+              <div style="font-size:12.5px; color:#5c6575; margin-top:4px;">周杰伦</div>
+            </div>
+          </div>
+          <div style="position:absolute; left:24px; right:24px; bottom:24px;">
+            <div style="height:3px; border-radius:2px; background:#232b39;"><div style="width:38%; height:3px; border-radius:2px; background:#4c9aff;"></div></div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:#4d5666; margin-top:7px;"><span>1:24</span><span>4:29</span></div>
+          </div>
+        </div>
+
+        <!-- 4 快捷 -->
+        <div class="card" style="left:984px; top:440px; width:272px; height:264px; padding:24px;">
+          <div style="font-size:13px; color:#5c6575; letter-spacing:.5px;">快捷</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px;">
+            <div style="height:62px; border-radius:12px; background:#1b2230; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;">
+              <span style="font-size:12px; color:#4c9aff;">WiFi</span><span style="font-size:10px; color:#4d5666;">已连接</span>
+            </div>
+            <div style="height:62px; border-radius:12px; background:#1b2230; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;">
+              <span style="font-size:12px; color:#8b95a6;">蓝牙</span><span style="font-size:10px; color:#4d5666;">未连接</span>
+            </div>
+            <div style="height:62px; border-radius:12px; background:#1b2230; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;">
+              <span style="font-size:12px; color:#8b95a6;">音量</span><span style="font-size:10px; color:#4d5666;">50%</span>
+            </div>
+            <div style="height:62px; border-radius:12px; background:#1b2230; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;">
+              <span style="font-size:12px; color:#8b95a6;">亮度</span><span style="font-size:10px; color:#4d5666;">自动</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock">
+          <div class="ic" style="background:linear-gradient(150deg,#5b8dfa,#3d6fd6);"></div>
+          <div class="ic" style="background:linear-gradient(150deg,#3b424f,#2a3038);"></div>
+          <div class="ic" style="background:linear-gradient(150deg,#2f7ef0,#1f5cc0);"></div>
+          <div class="ic" style="background:linear-gradient(150deg,#e05c7a,#b23a58);"></div>
+          <div class="grid9"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="sbar"><span>14 K/s</span><span>99%</span></div>
+      </div>
+    </div>
+    <div class="notes g">
+      <div class="nt"><b>解决什么</b><p>零空洞，每张卡内容刚好填满。地图位去框，并做成偏扁的横条 —— 正好贴合高德裁完剩下的横向落点。</p></div>
+      <div class="nt"><b>放弃什么</b><p>地图位变扁（1136×368），悬浮地图贴上去偏横向。若你平时希望地图占大半屏，这版不合适。</p></div>
+      <div class="nt"><b>代价</b><p>四格等分仍然硬切，内容少的卡（农历）还得靠加「宜忌」这类填充内容撑住，否则又会露白。</p></div>
+    </div>
+  </div>
+
+  <!-- ============ A ============ -->
+  <div class="sec">
+    <div class="cap">
+      <span class="tag">方案 A</span>
+      <h2>保守修复 · 保留 split 骨架</h2>
+      <span class="sd">改动最小，只修空态与填充</span>
+    </div>
+    <div class="frame">
+      <div class="scr" style="background:#0a0d12;">
+        <!-- 地图位：无底色、无描边。地图精确铺满后，卡片框本来就会被完全盖住 -->
+        <div style="position:absolute; left:120px; top:56px; width:584px; height:648px;">
+          <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:11px;">
+            <svg width="30" height="30" viewBox="0 0 16 16" fill="none" style="opacity:.55;"><path d="M8 1.6c2.5 0 4.5 2 4.5 4.5 0 3.2-4.5 7.4-4.5 7.4S3.5 9.3 3.5 6.1C3.5 3.6 5.5 1.6 8 1.6Z" stroke="#4c9aff" stroke-width="1.2"/><circle cx="8" cy="6" r="1.5" fill="#4c9aff"/></svg>
+            <div style="font-size:15px; color:#707a8c;">点一下打开高德地图</div>
+            <div style="font-size:12.5px; color:#414956;">长按这里 · 换地图 / 开悬浮权限</div>
+          </div>
+          <!-- 标注：地图实际会占的范围（实现时不存在） -->
+          <div style="position:absolute; left:0; top:0; width:331px; height:529px; border:1px dashed #242c3a; border-radius:6px; display:flex; align-items:flex-end; padding:8px 10px; font-size:10.5px; color:#39424f; letter-spacing:1px;">地图实际落点</div>
+        </div>
+
+        <!-- 时钟卡 528×332 -->
+        <div class="card" style="left:728px; top:56px; width:528px; height:332px; padding:32px 34px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div style="font-size:94px; font-weight:250; line-height:1; letter-spacing:-3px; color:#f4f7fc;">19:45</div>
+            <div style="text-align:right; padding-top:8px;">
+              <div style="font-size:15px; color:#9aa4b4;">周一</div>
+              <div style="font-size:15px; color:#5c6575; margin-top:5px;">11月2日</div>
+            </div>
+          </div>
+          <div style="position:absolute; left:34px; right:34px; bottom:30px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
+              <span style="font-size:14px; color:#8b95a6;">晚上好</span>
+              <span style="font-size:13px; color:#5c6575;">今日 82%</span>
+            </div>
+            <div style="height:4px; border-radius:2px; background:#232b39;">
+              <div style="width:82%; height:4px; border-radius:2px; background:#4c9aff;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 信息卡 528×300：天气 + 农历 并排，下方媒体 -->
+        <div class="card" style="left:728px; top:404px; width:528px; height:300px;">
+          <!-- 上：天气 -->
+          <div style="position:absolute; left:34px; top:28px;">
+            <div style="font-size:12.5px; color:#5c6575; letter-spacing:.6px;">天气</div>
+            <div style="display:flex; align-items:baseline; gap:8px; margin-top:9px;">
+              <span style="font-size:44px; font-weight:250; line-height:1; color:#e8eef8;">19</span>
+              <span style="font-size:17px; color:#8f99ab;">° 晴</span>
+            </div>
+            <div style="font-size:12.5px; color:#4d5666; margin-top:7px;">上海 · 体感 18°</div>
+          </div>
+          <div style="position:absolute; left:300px; top:28px;">
+            <div style="font-size:12.5px; color:#5c6575; letter-spacing:.6px;">农历</div>
+            <div style="font-size:31px; color:#f2f6fc; margin-top:11px; letter-spacing:.5px;">九月廿四</div>
+            <div style="font-size:12.5px; color:#77808f; margin-top:7px;">丙午年 · 马</div>
+          </div>
+          <div style="position:absolute; left:34px; right:34px; top:150px; height:1px; background:#202734;"></div>
+          <!-- 下：媒体 -->
+          <div style="position:absolute; left:34px; right:34px; top:172px; display:flex; align-items:center; gap:16px;">
+            <div style="width:72px; height:72px; border-radius:14px; background:linear-gradient(135deg,#2a3346,#1a2130); border:1px solid #2c3546; flex:none;"></div>
+            <div style="flex:1;">
+              <div style="font-size:16px; color:#e6ecf6;">晴天</div>
+              <div style="font-size:13px; color:#5c6575; margin-top:5px;">周杰伦 · 叶惠美</div>
+              <div style="height:3px; border-radius:2px; background:#232b39; margin-top:13px;"><div style="width:38%; height:3px; border-radius:2px; background:#4c9aff;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock">
+          <div class="ic" style="background:linear-gradient(150deg,#5b8dfa,#3d6fd6);"></div>
+          <div class="ic" style="background:linear-gradient(150deg,#3b424f,#2a3038);"></div>
+          <div class="ic" style="background:linear-gradient(150deg,#2f7ef0,#1f5cc0);"></div>
+          <div class="ic" style="background:linear-gradient(150deg,#e05c7a,#b23a58);"></div>
+          <div class="grid9"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="sbar"><span>14 K/s</span><span>99%</span></div>
+      </div>
+    </div>
+    <div class="notes r">
+      <div class="nt"><b>解决什么</b><p>骨架不动。三件事：① 地图位<b>去底色、去描边</b>（消除「框大图小」）；② 时钟卡把时间-日期-问候-进度压成一体；③ 信息卡三段填满。</p></div>
+      <div class="nt"><b>放弃什么</b><p>不解决根本问题 —— 几何还是硬等分。内容一变（少一个组件、换预设）又会露白。</p></div>
+      <div class="nt"><b>代价</b><p>几乎为零，1 天内可落地。适合「先止损，再谈重做」。也是最不像改造的一版。</p></div>
+    </div>
+  </div>
+
+  <!-- 共同升级 -->
+  <div class="sec">
+    <div class="cap"><span class="tag">共同项</span><h2>三版都要做的基础升级</h2></div>
+    <div style="background:#0d1118; border:1px solid #171d28; border-radius:12px; padding:26px 30px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:34px;">
+        <div>
+          <div style="font-size:12px; color:#7ba3db; letter-spacing:1px; margin-bottom:14px;">表 面 三 层</div>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <div style="width:52px; height:52px; border-radius:9px; background:#0b0e14; border:1px solid #1b2230;"></div>
+            <div style="width:52px; height:52px; border-radius:9px; background:#151a24; border:1px solid #202734;"></div>
+            <div style="width:52px; height:52px; border-radius:9px; background:#1e2431; border:1px solid #2a3242;"></div>
+          </div>
+          <p style="font-size:12.5px; color:#79828f; line-height:1.8;">底 #0B0E14 / 卡 #151A24 / 浮起 #1E2431。现在只有一层，所以深色下全糊在一起。</p>
+        </div>
+        <div>
+          <div style="font-size:12px; color:#7ba3db; letter-spacing:1px; margin-bottom:14px;">字 号 六 级</div>
+          <div style="color:#dfe6f1; line-height:1.5;">
+            <span style="font-size:26px; font-weight:250;">96</span>
+            <span style="font-size:19px; font-weight:300;">40</span>
+            <span style="font-size:15px;">28</span>
+            <span style="font-size:13.5px;">16</span>
+            <span style="font-size:12px; color:#8b95a6;">13</span>
+            <span style="font-size:10.5px; color:#5c6575;">11</span>
+          </div>
+          <p style="font-size:12.5px; color:#79828f; line-height:1.8; margin-top:8px;">Display 96 / H1 40 / H2 28 / Body 16 / Caption 13 / Micro 11，禁止中间值。</p>
+        </div>
+        <div>
+          <div style="font-size:12px; color:#7ba3db; letter-spacing:1px; margin-bottom:14px;">间 距 刻 度</div>
+          <div style="display:flex; align-items:flex-end; gap:9px; height:52px; margin-bottom:6px;">
+            <div style="width:4px; height:4px; background:#3b4759; border-radius:1px;"></div>
+            <div style="width:8px; height:8px; background:#4a586d; border-radius:1px;"></div>
+            <div style="width:12px; height:12px; background:#5a6a83; border-radius:1px;"></div>
+            <div style="width:16px; height:16px; background:#6b7d99; border-radius:1px;"></div>
+            <div style="width:24px; height:24px; background:#7d90ad; border-radius:1px;"></div>
+            <div style="width:32px; height:32px; background:#8fa3c2; border-radius:1px;"></div>
+          </div>
+          <p style="font-size:12.5px; color:#79828f; line-height:1.8;">4 / 8 / 12 / 16 / 24 / 32。现有 158 处硬编码 dp 全收进 tokens。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-size:12.5px; color:#49515f; line-height:1.9; border-top:1px solid #171c26; padding-top:22px;">
+    内容均为真实数据（19:45 / 周一 · 11月2日 / 九月廿四 · 丙午马 / 19° 晴 / 上海），取自模拟器当前状态。<br>
+    方案 C 中央虚线框只是标注悬浮地图的覆盖范围，实现时不存在。三版都可复用现有的 12 类组件，差别在「谁来定几何」。
+  </div>
+
+</div>
+</body>
+</html>

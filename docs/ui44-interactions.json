@@ -1,0 +1,10 @@
+{
+  "pause-play": true,
+  "next-prev": true,
+  "seek-dispatched": true,
+  "seek-stays-in-garden": true,
+  "seek-cancel-no-dispatch": true,
+  "cover-short-swipe-return": true,
+  "cover-left-swipe-exit": true,
+  "cover-left-swipe-note": "Rechecked with Home below Garden; initial direct-start test returned to fixture because fixture was below Garden."
+}

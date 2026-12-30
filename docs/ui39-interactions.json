@@ -1,0 +1,9 @@
+{
+  "inline-visible": true,
+  "inline-pick-saved": true,
+  "inline-stays-on-page": true,
+  "dashboard-reachable": true,
+  "empty-return-category-removed": true,
+  "accessibility-in-permissions": true,
+  "accessibility-system-settings": true
+}

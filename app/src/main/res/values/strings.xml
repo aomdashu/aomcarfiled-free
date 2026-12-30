@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">傲桌面-免费版</string>
+    <string name="notif_label">傲桌面-免费版 · 歌词媒体</string>
+    <string name="notif_desc">读取音乐应用发出的通知，用于在桌面上显示歌名与歌词。不读取其他通知的内容。</string>
+</resources>

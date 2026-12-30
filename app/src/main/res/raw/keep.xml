@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  m346：显式保留媒体三键图标。
+
+  背景：release 开了 shrinkResources + minifyEnabled，而三个图标的取用方式是
+  getIdentifier("ic_play_rounded", "drawable", pkg) —— **纯字符串反射**。
+  资源收缩器（和 R8）静态分析看不见这种引用，会把四个 drawable 当成"没人用"
+  直接删掉，运行期 getIdentifier 返回 0，三键静默回退自绘。
+
+  tools:keep 是资源收缩器的白名单，这里列出的资源无论是否被引用都会保留。
+
+  同一份白名单也应该覆盖 mediacontrols 用到的其它图标 —— 目前只有这四个。
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_play_rounded,@drawable/ic_pause_rounded,@drawable/ic_prev_rounded,@drawable/ic_next_rounded" />

@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 321213,
+  "sha256": "128E693E95F0293A9ECFCB9F15B236FC62E45FAEB0638BE3DE787829C96371D0",
+  "selfcheckPassed": 97,
+  "selfcheckFailed": 0,
+  "checks": {
+    "default-tap-opens-desktop-settings": true,
+    "picker-cancel-keeps-default": true,
+    "picker-saves-selected-package": true,
+    "selected-package-opens-system-settings": true,
+    "reset-default-clears-association": true,
+    "reset-default-opens-desktop-settings": true,
+    "short-left-drag-no-launch": true,
+    "vertical-drag-no-launch": true,
+    "time-face-right-swipe-opens-garden": true,
+    "dial-day-15-home": true,
+    "dial-night-15-home": true,
+    "dial-day-90-home": true,
+    "dial-night-90-home": true,
+    "invalid-association-no-default-fallback": true,
+    "test-preferences-restored": true
+  },
+  "differencesFromEarlyPreferenceSnapshot": [
+    "dock",
+    "night_delay",
+    "widget_alpha"
+  ],
+  "restoreNote": "Restored night_mode/widget_alpha from the immediate pre-matrix snapshot; time_package/settings_tab from pre-feature-test snapshot. Unrelated current preferences preserved.",
+  "restoredWidgetAlpha": 100,
+  "crashBufferUnchangedFromBaseline": false,
+  "applicationCrashCount": 0,
+  "releaseRebuilt": false,
+  "scope": "MuMu Android12L, desktop dial and time association UI; no real-car performance validation.",
+  "crashNote": "Includes pre-existing system/app-manager crashes and a QQ player-process crash during the interval; no cn.wayecai.leghome crash."
+}

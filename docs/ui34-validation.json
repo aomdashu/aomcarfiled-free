@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 315091,
+  "debugSHA256": "F6554CBA6B2CE7DE4CBB37AD02E0D8BA2BDB382913A619413E06A009730919B4",
+  "selfcheck": "97 PASS / 0 FAIL",
+  "interactionChecks": {
+    "display-font": true,
+    "connections": true,
+    "maintenance": true,
+    "automation-removed": true,
+    "garden-app-button": true,
+    "drawer-back-to-garden": true,
+    "garden-left-exit": true,
+    "garden-short-return": true,
+    "garden-cancel": true,
+    "garden-left-exit-after-cancel": true
+  },
+  "preferenceDifferences": [
+    "settings_tab"
+  ],
+  "crashBufferEmpty": true,
+  "releaseRebuilt": false,
+  "preferenceDifferencesAfterRestore": []
+}

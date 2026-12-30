@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 327501,
+  "sha256": "EB27D0822CB4C7A854851B12B35D1A5C4E2D316EF3729038AE49AB8626E2B3DF",
+  "selfcheckSummary": "11-09 19:34:44.979 23691 23691 I leghome.SelfCheck: SUMMARY 97 通过 / 0 失败",
+  "checks": {
+    "weatherMoved": true,
+    "connectionsPreserved": true,
+    "cityCancelUnchanged": true,
+    "maintenanceCorrect": true,
+    "nightSwitchSaves": true,
+    "nightSwitchRestores": true,
+    "ballSwitchSaves": true,
+    "ballSwitchRestores": true,
+    "aboutNoSystemSettings": true,
+    "systemSettingsOpens": true,
+    "accessibilityNewName": true
+  },
+  "preferenceDiff": {
+    "lyric_color": {
+      "before": null,
+      "after": [
+        "int",
+        "1"
+      ]
+    }
+  },
+  "crashBufferUnchanged": true,
+  "appCrashMentions": 0,
+  "limitations": [
+    "Android6 physical device not rerun",
+    "Modern Android WiFi/Bluetooth and permissions remain system-setting links; not fake toggles",
+    "Day theme visual matrix not rerun"
+  ]
+}

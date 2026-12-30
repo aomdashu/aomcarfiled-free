@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 315771,
+  "sha256": "951F23B7669701E3AD54FF8197193EF9200D7D8E7597AA17FEC31B739B902A70",
+  "selfcheckSummaries": [
+    "11-09 10:54:13.031 14577 14577 I leghome.SelfCheck: SUMMARY 97 通过 / 0 失败"
+  ],
+  "checks": {
+    "music-contains-lyrics-and-association": true,
+    "style-no-lyrics": true,
+    "map-unaffected": true,
+    "lyrics-panel-opened": true
+  },
+  "restoredPreferenceDifferences": [],
+  "crashBufferEmpty": true,
+  "releaseRebuilt": false
+}

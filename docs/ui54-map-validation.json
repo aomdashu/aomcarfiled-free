@@ -1,0 +1,26 @@
+{
+  "modeBefore": 1,
+  "modeFixed": 0,
+  "initialWindow": [
+    112,
+    14,
+    673,
+    692
+  ],
+  "resizedMapRect": [
+    112,
+    14,
+    841,
+    706
+  ],
+  "resizedActualWindow": [
+    112,
+    14,
+    729,
+    692
+  ],
+  "resizedWindowMatchesMapSlot": true,
+  "resizeOccurred": true,
+  "sourceChangeRequired": false,
+  "note": "Current device preference corrected from width-height compatibility to right-bottom mode; map dimensions already track actual slot layout."
+}

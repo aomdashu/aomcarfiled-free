@@ -1,0 +1,12 @@
+{
+  "default-enabled": true,
+  "switch-off-persisted": true,
+  "off-menu-hidden": true,
+  "off-right-swipe-stays-home": true,
+  "off-direct-open-returns-home": true,
+  "switch-on-persisted": true,
+  "on-menu-visible": true,
+  "on-direct-open": true,
+  "cover-left-swipe-exits-to-home": true,
+  "on-right-swipe-opens-garden": true
+}

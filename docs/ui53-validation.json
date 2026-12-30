@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 321605,
+  "sha256": "5F5CEFCD1DD26402DA8225D839C3145A232429CF5C79E196D50B8A7989D4A2B7",
+  "selfcheckPassed": 97,
+  "selfcheckFailed": 0,
+  "speedPolicyPassed": 11,
+  "checks": {
+    "final-default-opens-desktop-settings": true,
+    "bottom-mask-brightness-reduced": true,
+    "day-garden-manually-inspected": true,
+    "night-garden-manually-inspected": true,
+    "no-gps-icon-and-no-speed-placeholders-manually-inspected": true,
+    "night-dark-edges-manually-inspected": true,
+    "footer-and-app-button-retained": true,
+    "test-night-and-alpha-restored": true,
+    "resize-ratio-restored": true,
+    "map-mode-fix-kept": true
+  },
+  "bottomRegionMeanRGBBefore": [
+    157.92522222222223,
+    161.99496296296297,
+    165.2942962962963
+  ],
+  "bottomRegionMeanRGBAfter": [
+    23.365703703703705,
+    34.84011111111111,
+    44.117777777777775
+  ],
+  "differencesFromUi53Baseline": [
+    "map_rect_mode"
+  ],
+  "restoreNote": "Only restored test night_mode/widget_alpha and layout_ratio; map_rect_mode=0 is the requested map sizing fix and is retained. Other current settings preserved.",
+  "applicationCrashCount": 0,
+  "crashBufferUnchangedFromBaseline": true,
+  "releaseRebuilt": false,
+  "scope": "MuMu Android12L; actual no-fix appearance inspected. Real GPS speed acquisition/permission transitions and Android6 performance await device validation."
+}

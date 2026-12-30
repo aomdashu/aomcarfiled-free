@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 315770,
+  "sha256": "3A7F319FA8978034DF036231EB17AE939B0DE686CA32C98E19BAEF6D81132D6D",
+  "selfcheckSummaries": [
+    "11-09 10:42:44.727 14100 14100 I leghome.SelfCheck: SUMMARY 97 通过 / 0 失败"
+  ],
+  "checks": {
+    "renamed-category-and-inline": true,
+    "desktop-wallpaper-row-removed": true,
+    "preset-saved": true,
+    "preset-stays-inline": true,
+    "custom-colors-inline": true,
+    "custom-saved": true,
+    "component-wallpaper-retained": true
+  },
+  "preferenceDifferences": [
+    "theme_accent",
+    "settings_tab",
+    "theme_accent_hex"
+  ],
+  "restoredPreferenceDifferences": [],
+  "crashBufferEmpty": true,
+  "releaseRebuilt": false
+}

@@ -1,0 +1,29 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!--
+          m604（P0 结构性优化）：自检页与 Check* 断言只在 **debug** 变体存在。
+
+          以前它们住在 main 源集里，manifest 也声明在 main，R8 因这条引用把整条
+          自检链（7 千多行、5 个 Check 类）保留进 release dex —— 发布的桌面包里
+          带着一整套可被 shell 拉起的诊断 Activity，纯属冗余。
+
+          现在：源码在 app/src/debug/java，声明只在这里，release 合并后没有这个组件。
+          adb 单拉仍在 debug 上可用（Android 12 ROM 禁止 shell 拉非 debuggable 的
+          非导出组件，所以 debug 里保留 exported=true）。
+        -->
+        <activity
+            android:name=".SelfCheckActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|density" />
+        <!--
+          m702：debug 专用假播放器 —— 上报一个 position 正常推进的 MediaSession，
+          用来验证歌词「换句重建 + 滚动」两条分支的帧耗。release 变体不含它。
+        -->
+        <activity
+            android:name=".DebugMediaStubActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay" />
+    </application>
+</manifest>

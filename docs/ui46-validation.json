@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 319668,
+  "sha256": "B5C081C5D6FD193CC6B7F634A362802D1B9D9CACED16DEB41C54C21DA0DB2FA9",
+  "selfcheckPassed": 97,
+  "selfcheckFailed": 0,
+  "checks": {
+    "day-home-neutral-card-theme-invariant": true,
+    "day-garden-neutral-card-theme-invariant": true,
+    "day-button-follows-theme": true,
+    "night-garden-neutral-card-theme-invariant": true,
+    "night-button-follows-theme": true,
+    "night-higher-opacity-darker": true,
+    "button-color-independent-of-opacity": true,
+    "album-independent-of-opacity": true,
+    "day-green-60": true,
+    "day-orange-60": true,
+    "night-green-60": true,
+    "night-orange-60": true,
+    "night-green-20": true,
+    "night-green-90": true,
+    "night-home-neutral-card-theme-invariant-with-tolerance": true
+  },
+  "restoredPreferenceDifferences": [],
+  "crashBufferEmpty": false,
+  "releaseRebuilt": false,
+  "scope": "MuMu Android 12L; six day/night, accent and alpha states on Home/Garden. Existing player was not controlled. No Android 6 car validation.",
+  "homeNeutralSampleTolerance": 5,
+  "homeNeutralSampleNote": "Night desktop background varied slightly between sequential captures; neutral region maximum RGB difference recorded below, Garden region is exact. No colored card fill/edge references remain in the touched paths.",
+  "nightHomeNeutralMaxDifference": [
+    4,
+    4,
+    4
+  ],
+  "crashBufferUnchangedFromBaseline": true,
+  "applicationCrashCount": 0,
+  "crashNote": "Unchanged pre-existing crashes for com.android.systemui and com.yunpan.appmanage at 15:12; no product process crash."
+}

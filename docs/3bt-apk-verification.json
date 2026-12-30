@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "debug",
+    "size": 239127,
+    "sha256": "670E8674A807FCAD1B2EBE54E8498335CF174672231B844EA0EFC103C5E7EBD4",
+    "signature": "Verifies\r\nVerified using v1 scheme (JAR signing): true\r\nVerified using v2 scheme (APK Signature Scheme v2): true\r\nVerified using v3 scheme (APK Signature Scheme v3): false\r\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\r\nVerified using v4 scheme (APK Signature Scheme v4): false\r\nVerified for SourceStamp: false\r\nNumber of signers: 1\r\nWARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.",
+    "package": "cn.wayecai.leghome",
+    "minSdk": "23",
+    "dex": [
+      "classes.dex"
+    ],
+    "selfCheck": "A: android:exported(0x01010010)=(type 0x12)0xffffffff"
+  },
+  {
+    "mode": "release",
+    "size": 195233,
+    "sha256": "FC65F4CD4612A72D6784434D4D60C7E1D0D470282750FEEBDAD7483BCDA9D8AB",
+    "signature": "Verifies\r\nVerified using v1 scheme (JAR signing): true\r\nVerified using v2 scheme (APK Signature Scheme v2): true\r\nVerified using v3 scheme (APK Signature Scheme v3): false\r\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\r\nVerified using v4 scheme (APK Signature Scheme v4): false\r\nVerified for SourceStamp: false\r\nNumber of signers: 1\r\nWARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.",
+    "package": "cn.wayecai.leghome",
+    "minSdk": "23",
+    "dex": [
+      "classes.dex"
+    ],
+    "selfCheck": "A: android:exported(0x01010010)=(type 0x12)0x0"
+  }
+]

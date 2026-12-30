@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 322105,
+  "sha256": "3F5981B6D463C1179119A6D2A3F5017FAD444FAF242DFE9CE8F784BAACA2B38B",
+  "selfcheckPassed": 97,
+  "selfcheckFailed": 0,
+  "matrix": {
+    "checks": {
+      "left-narrow-3-settings-hit": true,
+      "left-narrow-3-apps-button-left-bottom-opens": true,
+      "left-narrow-4-settings-hit": true,
+      "left-narrow-4-apps-button-left-bottom-opens": true,
+      "left-narrow-6-settings-hit": true,
+      "left-narrow-6-apps-button-left-bottom-opens": true,
+      "left-standard-6-settings-hit": true,
+      "left-standard-6-apps-button-left-bottom-opens": true,
+      "right-standard-4-settings-hit": true,
+      "right-standard-4-apps-button-left-bottom-opens": true,
+      "right-narrow-6-settings-hit": true,
+      "right-narrow-6-apps-button-left-bottom-opens": true
+    },
+    "geometry": {
+      "left-narrow-3": {
+        "secondCellCenter": [
+          46,
+          214
+        ],
+        "equalCellPitch": 87.5,
+        "dockTop": 14,
+        "dockHeight": 336,
+        "appsButtonBounds": [
+          0,
+          622,
+          91,
+          713
+        ]
+      },
+      "left-narrow-4": {
+        "secondCellCenter": [
+          46,
+          214
+        ],
+        "equalCellPitch": 87.625,
+        "dockTop": 14,
+        "dockHeight": 424,
+        "appsButtonBounds": [
+          0,
+          622,
+          91,
+          713
+        ]
+      },
+      "left-narrow-6": {
+        "secondCellCenter": [
+          46,
+          213
+        ],
+        "equalCellPitch": 87.41666666666667,
+        "dockTop": 14,
+        "dockHeight": 598,
+        "appsButtonBounds": [
+          0,
+          622,
+          91,
+          713
+        ]
+      },
+      "left-standard-6": {
+        "secondCellCenter": [
+          56,
+          221
+        ],
+        "equalCellPitch": 81.79166666666667,
+        "dockTop": 14,
+        "dockHeight": 580,
+        "appsButtonBounds": [
+          0,
+          601,
+          112,
+          713
+        ]
+      },
+      "right-standard-4": {
+        "secondCellCenter": [
+          1224,
+          255
+        ],
+        "equalCellPitch": 104.9375,
+        "dockTop": 14,
+        "dockHeight": 509,
+        "appsButtonBounds": [
+          0,
+          601,
+          112,
+          713
+        ]
+      },
+      "right-narrow-6": {
+        "secondCellCenter": [
+          1234,
+          213
+        ],
+        "equalCellPitch": 87.41666666666667,
+        "dockTop": 14,
+        "dockHeight": 598,
+        "appsButtonBounds": [
+          0,
+          622,
+          91,
+          713
+        ]
+      }
+    },
+    "note": "Six Dock configurations visually inspected; button taps checked with floating map closed so the host views receive input."
+  },
+  "mapInteraction": {
+    "before": {
+      "mapRect": [
+        96,
+        5,
+        893,
+        715
+      ],
+      "actualWindow": [
+        96,
+        5,
+        797,
+        710
+      ],
+      "fits": true
+    },
+    "after": {
+      "mapRect": [
+        96,
+        5,
+        836,
+        715
+      ],
+      "actualWindow": [
+        96,
+        5,
+        740,
+        710
+      ],
+      "fits": true
+    },
+    "dividerMovedMap": true,
+    "appsButtonWithLiveMapOpens": true,
+    "note": "Initial rightward drag started at ratio upper limit .68; leftward drag verified actual resizing."
+  },
+  "restoredPreferenceDifferences": [],
+  "crashBufferUnchangedFromBaseline": true,
+  "applicationCrashCount": 0,
+  "releaseRebuilt": false,
+  "scope": "MuMu Android12L; six Dock configurations, actual taps and left-Dock live floating-map divider. Right-Dock button taps tested with floating map closed; real car and full layout matrix not rerun."
+}

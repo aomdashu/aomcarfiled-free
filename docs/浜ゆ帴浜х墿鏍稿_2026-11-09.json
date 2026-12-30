@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-09",
+  "batch": "3cc",
+  "head": "e524cf5",
+  "apks": [
+    {
+      "file": "dist/legacy-home-m3-debug.apk",
+      "bytes": 317081,
+      "sha256": "8AA34E26C49F77B20077445D4AD0A2BA832192EA10AE7BEBF5CC3E24039C435C",
+      "dex": [
+        "classes.dex"
+      ]
+    },
+    {
+      "file": "dist/legacy-home-m7-release.apk",
+      "bytes": 256424,
+      "sha256": "E445D6E6BDE8E44E73E29C58FF1A4C545C43573E405C5753768C9510FFCAA56B",
+      "dex": [
+        "classes.dex"
+      ]
+    }
+  ],
+  "device": "adb devices returned no connected device; no installation or live regression run in this documentation pass",
+  "signatureVerification": {
+    "minSdkArgument": 23,
+    "debugV1": true,
+    "debugV2": true,
+    "releaseV1": true,
+    "releaseV2": true
+  }
+}

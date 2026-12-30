@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- m717：无 root 时「一键清理」走 ActivityManager.killBackgroundProcesses 兜底，
+         该权限是 normal 级、声明即得；不声明的话那条兜底必然 SecurityException 被吞掉，
+         用户看到"清理了但内存没变"。 -->
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- target28以上向系统卸载器发起确认请求需要此权限，不具备静默删除权限。 -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- 顶部信息栏要知道当前是不是连着 WiFi。普通权限，安装即授予 -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- 悬浮条。5.x 上安装即授予；6.0 起必须由用户单独授权，见 compat/Overlay -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- 天气卡走 Open-Meteo -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 保持亮屏的全局档（dumpsys mStayOn）：Android 12 实测写 Global 还要
+         WRITE_SECURE_SETTINGS（signature 级，普通渠道拿不到）——目标车机有 root，
+         装机后 adb root + pm grant 授予即可；无 root 时 app 侧 setKeepScreenOn 兜底 -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <!-- 车速卡：GPS 速度。6.0 起运行时权限，未授权时卡片显示"无定位权限"，不崩 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- 快捷开关卡：WiFi 状态读取与开关（5.x 直接生效，10+ 跳系统面板） -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- 快捷开关卡：蓝牙。6.0 起这也是运行时权限（普通级），未授权时开关退化为只读 -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+    <!-- 壁纸/视频选择（2026-11-17）：车内 ROM 没有 DocumentsUI 也没有任何文件
+         管理器，选择只能由应用内自带的 FilePickerActivity 自己列目录完成，
+         因此需要读外部存储。6.0 起是运行时权限，未授权时选择页会说明并给出
+         adb pm grant 兜底提示。 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!-- m535：网盘下载落点与应用管家一致，直接写公共 Download 根目录（/storage/emulated/0/Download），
+         6.0 起写公共目录需要运行时写权限；未授权时 NetDiskStore 回落到应用外部目录，不阻断下载。 -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <!-- m525：文件管理里安装下载的 APK（PackageInstaller 会话安装）。 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Android 11+ 的包可见性：只声明"能看到带启动入口的应用"，
+         不用 QUERY_ALL_PACKAGES，避免商店审核和隐私双重麻烦。
+         HOME 那条是 M5.5 的默认桌面判定（isDefaultHome）与开机守护必需：
+         没有它，Android 12 的模拟器上 resolveActivity 永远看不见谁是默认桌面 -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".AppDisplay"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.LegacyHome"
+        android:hardwareAccelerated="true"
+        android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="true">
+
+        <!-- usesCleartextTraffic（M5）：歌词源里酷我只能走 http（search.kuwo.cn /
+             m.kuwo.cn 无 https），targetSdk 28+ 默认禁明文会导致它静默失败。
+             本应用对外只有 GET 搜词（歌名/歌手/时长），无敏感数据，明文可接受。 -->
+
+        <!-- 桌面本体。同时挂 HOME 和 LAUNCHER：
+             HOME 用于设为默认桌面，LAUNCHER 用于开发期从图标直接进来 -->
+        <activity
+            android:name=".HomeActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|density|smallestScreenSize"
+            android:windowSoftInputMode="adjustNothing">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".AppDrawerActivity"
+            android:theme="@style/Theme.LegacyHome.Page"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|density"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 负一屏：壁纸 + 大时钟 + 歌词（菜园），左滑到媒体沉浸 -->
+        <!-- m253：应用图标管理从独立页改成自绘弹窗（AppIconManageSheet），不再需要 Activity 注册。 -->
+        <!--
+            m381 曾给本页加 stateNotNeeded + noHistory，试图阻止「重启桌面后叠一层负一屏」。
+            **m382 实测证明这招无效，已撤销**，原因记在这里免得后人再试一遍：
+
+              · 本页用 Theme.LegacyHome.Page，windowIsTranslucent=true。被别的页面盖住时
+                只走 onPause、**不走 onStop**，而 noHistory 的移除依赖 onStop —— 所以
+                它压根没生效。root 后实测：Garden 在栈顶时再拉 AppDrawer，Garden 仍以
+                Hist #1 留在任务栈里。
+              · stateNotNeeded 语义是「重建时不依赖已保存的实例状态」，**不是「不恢复」**。
+                我上次把这两件事搞混了，注释写错、行为也没变，用户回「依旧」是准确的。
+
+            真正修在 LauncherRestart：拉起 Home 的 Intent 改为
+            NEW_TASK|CLEAR_TOP|SINGLE_TOP，让 Home 之上的页面全部结束（见那边的注释）。
+        -->
+        <activity
+            android:name=".GardenActivity"
+            android:theme="@style/Theme.LegacyHome.Page"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|density"
+            android:windowSoftInputMode="adjustNothing" />
+
+        <!-- m691：设置页接入透明子页主题（与负一屏/应用页同款），内容层自己滑入滑出，
+             消除日间 #E8E8E8 页面先闪一帧 #0B0E14 深色窗口底。 -->
+        <activity
+            android:name=".SettingsActivity"
+            android:theme="@style/Theme.LegacyHome.Page"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|density"
+            android:windowSoftInputMode="adjustNothing" />
+
+        <!-- 应用内自带的文件选择器（2026-11-17）：车内 ROM 缺 DocumentsUI 与
+             任何文件管理器，ACTION_OPEN_DOCUMENT / GET_CONTENT 都无人应答，
+             壁纸页只能回落到自己列表。仅本应用调用，不导出。 -->
+        <activity
+            android:name=".ui.FilePickerActivity"
+            android:theme="@style/Theme.LegacyHome.Page"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|density"
+            android:windowSoftInputMode="adjustNothing" />
+
+        <!-- 歌词与媒体的唯一数据来源。canRetrieveWindowContent=false：不读屏幕 -->
+        <service
+            android:name=".svc.LyricNotificationListener"
+            android:exported="true"
+            android:label="@string/notif_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!--
+          开机守护（M5.5）：BOOT_COMPLETED → 有限启动窗口（15s 内最多拉起 3 次），
+          到点服务自杀，绝不常驻巡检。QUICKBOOT_POWERON 是车机 ROM 常见的快启广播，
+          多挂一个 filter 少一个真机"没触发"的排查项。
+          BootGuardService 不发通知、不开前台 —— 这台车的 SystemUI 见不得 heads-up（DEVICE.md §3.2）。
+        -->
+        <receiver
+            android:name=".svc.BootReceiver"
+            android:exported="true">
+            <!-- 标准开机 + 车机快启 -->
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+            <!--
+              m236：唤醒类时机。车机快启 / 休眠唤醒常常只发这几条，不发 BOOT_COMPLETED，
+              只挂标准开机广播就永远等不到自启。照嘟嘟桌面 PRO 的做法扩展时机，
+              节制由 BootReceiver 内的「本轮开机只拉起有限次 + 成功过就不再抢」保证。
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.USER_PRESENT" />
+                <action android:name="android.intent.action.SCREEN_ON" />
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".svc.BootGuardService"
+            android:exported="false" />
+
+    </application>
+</manifest>

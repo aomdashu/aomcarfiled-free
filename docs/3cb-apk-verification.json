@@ -1,0 +1,23 @@
+{
+  "apks": [
+    {
+      "file": "dist\\legacy-home-m3-debug.apk",
+      "bytes": 316865,
+      "sha256": "59F3AB22B01EC9684E7CB0FFD25FB6AC89D6346B7EFEBB01A5F8EA028DDB4385",
+      "dex": [
+        "classes.dex"
+      ]
+    },
+    {
+      "file": "dist\\legacy-home-m7-release.apk",
+      "bytes": 256165,
+      "sha256": "9EFDF80D68F5C7084C960D223085D820939EB3B031539047BA6A6E617CE9619D",
+      "dex": [
+        "classes.dex"
+      ]
+    }
+  ],
+  "signatureMinSdk": 23,
+  "v1": true,
+  "v2": true
+}

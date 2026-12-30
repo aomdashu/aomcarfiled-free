@@ -1,0 +1,109 @@
+{
+  "checks": {
+    "left-narrow-3-settings-hit": true,
+    "left-narrow-3-apps-button-left-bottom-opens": true,
+    "left-narrow-4-settings-hit": true,
+    "left-narrow-4-apps-button-left-bottom-opens": true,
+    "left-narrow-6-settings-hit": true,
+    "left-narrow-6-apps-button-left-bottom-opens": true,
+    "left-standard-6-settings-hit": true,
+    "left-standard-6-apps-button-left-bottom-opens": true,
+    "right-standard-4-settings-hit": true,
+    "right-standard-4-apps-button-left-bottom-opens": true,
+    "right-narrow-6-settings-hit": true,
+    "right-narrow-6-apps-button-left-bottom-opens": true
+  },
+  "geometry": {
+    "left-narrow-3": {
+      "secondCellCenter": [
+        46,
+        214
+      ],
+      "equalCellPitch": 87.5,
+      "dockTop": 14,
+      "dockHeight": 336,
+      "appsButtonBounds": [
+        0,
+        622,
+        91,
+        713
+      ]
+    },
+    "left-narrow-4": {
+      "secondCellCenter": [
+        46,
+        214
+      ],
+      "equalCellPitch": 87.625,
+      "dockTop": 14,
+      "dockHeight": 424,
+      "appsButtonBounds": [
+        0,
+        622,
+        91,
+        713
+      ]
+    },
+    "left-narrow-6": {
+      "secondCellCenter": [
+        46,
+        213
+      ],
+      "equalCellPitch": 87.41666666666667,
+      "dockTop": 14,
+      "dockHeight": 598,
+      "appsButtonBounds": [
+        0,
+        622,
+        91,
+        713
+      ]
+    },
+    "left-standard-6": {
+      "secondCellCenter": [
+        56,
+        221
+      ],
+      "equalCellPitch": 81.79166666666667,
+      "dockTop": 14,
+      "dockHeight": 580,
+      "appsButtonBounds": [
+        0,
+        601,
+        112,
+        713
+      ]
+    },
+    "right-standard-4": {
+      "secondCellCenter": [
+        1224,
+        255
+      ],
+      "equalCellPitch": 104.9375,
+      "dockTop": 14,
+      "dockHeight": 509,
+      "appsButtonBounds": [
+        0,
+        601,
+        112,
+        713
+      ]
+    },
+    "right-narrow-6": {
+      "secondCellCenter": [
+        1234,
+        213
+      ],
+      "equalCellPitch": 87.41666666666667,
+      "dockTop": 14,
+      "dockHeight": 598,
+      "appsButtonBounds": [
+        0,
+        622,
+        91,
+        713
+      ]
+    }
+  },
+  "note": "Six Dock configurations visually inspected; button taps checked with floating map closed so the host views receive input."
+}

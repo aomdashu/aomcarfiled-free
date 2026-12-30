@@ -1,0 +1,13 @@
+{
+  "boot": "kernel:c6d36594-909e-4473-bac3-b5cb5829ff63",
+  "at": 19046661,
+  "runs": [
+    {
+      "id": "ui73-enabled",
+      "pkg": "cn.wayecai.leghome",
+      "delay": 5,
+      "due": 19051661,
+      "state": "已请求启动（系统可能限制后台启动）"
+    }
+  ]
+}

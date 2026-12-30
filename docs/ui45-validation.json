@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-09",
+  "debugBytes": 319853,
+  "sha256": "8BB28DBD54A71872564CE35BF7FC17BF11BFA0A18E19581441B7613E184FA032",
+  "selfcheckPassed": 97,
+  "selfcheckFailed": 0,
+  "checks": {
+    "default-enabled": true,
+    "switch-off-persisted": true,
+    "off-menu-hidden": true,
+    "off-right-swipe-stays-home": true,
+    "off-direct-open-returns-home": true,
+    "switch-on-persisted": true,
+    "on-menu-visible": true,
+    "on-direct-open": true,
+    "cover-left-swipe-exits-to-home": true,
+    "on-right-swipe-opens-garden": true
+  },
+  "restoredPreferenceDifferences": [],
+  "fixtureRemoved": true,
+  "crashBufferEmpty": true,
+  "releaseRebuilt": false,
+  "scope": "MuMu Android 12L targeted UI and silent MediaSession fixture; no real-car validation."
+}

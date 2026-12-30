@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 深色、无 ActionBar。所有颜色值与 Ui.java 的调色板保持一致：
+         Ui.BG = #0B0E14。这里写死是为了让窗口在 setContentView 之前就是对的，
+         否则启动瞬间会闪一帧白底。 -->
+    <style name="Theme.LegacyHome" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">#0B0E14</item>
+        <item name="android:colorBackground">#0B0E14</item>
+        <item name="android:statusBarColor">#0B0E14</item>
+        <item name="android:navigationBarColor">#0B0E14</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <!-- 透明窗口让内容淡出时直接露出桌面，无整屏位图缓存。 -->
+    <style name="Theme.LegacyHome.Page" parent="Theme.LegacyHome">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@style/PageVisibilityAnimation</item>
+    </style>
+
+    <style name="PageVisibilityAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/page_hold</item>
+        <item name="android:activityOpenExitAnimation">@anim/page_hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/page_hold</item>
+        <item name="android:activityCloseExitAnimation">@anim/page_hold</item>
+    </style>
+
+</resources>

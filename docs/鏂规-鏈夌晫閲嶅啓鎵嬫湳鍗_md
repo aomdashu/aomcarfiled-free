@@ -1,0 +1,108 @@
+# 方案 · 有界重写手术单（✅ 已全部执行完毕 2026-11-06）
+
+> **执行结果**（第一层 4ac6e2c + 第二/三层本次提交）：净减 1,084 行
+> （1,197 删/113 增）；装机回归全通（桌面观感零变化、小白条拖动/复位、
+> 三处入口删除验证、crash 0）；checks 57 绿。
+>
+> **对手术单的偏差**（执行时按实情修正）：
+> 1. 手术单原写「gridWeights（dash 列宽行高）删、KEY_PRESET 保留读取」——
+>    实查 `grid_col_w/grid_row_w` 同时是 split 行高落盘通道之一，删除前提是
+>    先把写入通道收敛到 `split_row_w`（HomeActivity.onGridChanged 简化后），
+>    然后 gridWeights 三件套 + 两个键整体删除。KEY_PRESET 保留读取 ✓。
+> 2. SlotGrid 清理比手术单更彻底：`colWeights`/`baseColW` 字段、
+>    `colWeights()/rowWeights()` getter、`setLayout` 的 colW 参数、Callback
+>    的 `columns` 参数一并删除（死代码不留）。
+> 3. 地图菜单的 `!preset.hasMap` 死分支与 `mapMenuHint` 无地图位文案删
+>    （hasMap 恒真）。
+> 4. SelfCheck 删的是 dash 格位断言 + 组件墙列数断言（手术单只提了前者）。
+> 5. Sheet/Ui 里提及 PresetPicker 的历史注释改写；Ui.java:84 历史注保留。
+
+> 用户 2026-11-05 拍板「有界重写」：删横竖双记忆 + 预设收敛为一套固定结构（地图位左 +
+> 右列媒体/时间）+ 保留拖拽吸附关闭 + 删除仪表盘/组件墙/上下分栏三套预设。
+> 本文档是**精确到方法的手术单**——执行时照单删改，不要临场发挥。
+> 背景：时间卡三档/小白条吸附关闭/边缘小标签/歌词多行窗口**全部保留**（刚调通）。
+> 生成：2026-11-05。预计 1 人日 + 半天回归。
+
+---
+
+## 0. 手术原则
+
+1. **一次提交只做一层**：先删预设层，构建过了再删双记忆层，再删 dash 层——每层可回退
+2. **删功能 = 入口不出现 + 代码删除**（组件条先例），不留死代码
+3. 每层结束跑 `bash tools/checks/run.sh`（57 用例）+ 装机截图 + crash 归零
+4. 检查 SelfCheckActivity 里引用被删 API 的断言同步删（isDash 等）
+
+---
+
+## 1. 第一层 · 删横竖双记忆（最小风险，先行）
+
+**Prefs**：
+- `dir(c)` 函数删除；所有 `KEY_* + "_" + dir(c)` 改为 `KEY_*`（单键）——
+  涉及 preset/ratio/flip/col_w/row_w/split_row_w/slot_trim/dash_cell 约 9 处 getter/setter
+- `portraitFollowLandscape`/`setPortraitFollowLandscape`/`copyLandscapeToPortrait`/`KEY_P_FOLLOW` 删除
+- **迁移**：onCreate 或首次读取时，若存在 `_l` 键而单键不存在 → 拷 `_l` 值到单键（一次性，
+  保住用户当前横屏观感）；`_p` 键直接废弃
+- 设置页「竖屏布局」卡删除（跟横屏开关随之无意义）
+
+**回归点**：桌面布局不变形（单键值 = 原横屏值）；字体/歌词/主题等非布局键不受影响。
+
+## 2. 第二层 · 预设收敛为一套（核心）
+
+**LayoutPreset**：
+- `all()` 删 dash/stack/wall 三条目，只留 split（改名「桌面」或保留「一主两副」均可，
+  建议改为「桌面」因为不再有并列预设）
+- `capacity()`/`frame()`/`allocSplitRows()` 里 `"dash".equals(id)` 分支删
+- `dashCellFor()` 删除（仪表盘格位换位专用）
+- `byId`/`byIdOrDefault` 简化（列表只有一个，直接返回）
+- 右列编排维持现状：媒体上 / 时间下（timeLast 编排，媒体在前）+ 档位吸附 + 可关闭
+
+**SlotGrid**：
+- `isDash()` 删除；`weightDrag` 简化为 `!"split" 恒真` → 拖拽全走权重路径（竖条保留比例路径）
+- `swapDashCells`（仪表盘拖卡换位）删除
+- `dragDash` 改名 `dragRows`（名字不再骗人）
+- GRIP 过滤里 dash 专属逻辑删
+
+**HomeActivity**：
+- `populate()`/`showWidgetMenu`/`onSwap` 里 dash 分支删（dash_cell 换位、仪表盘专属提示）
+- `resetSplitRowWeights` 保留
+
+**SelfCheckActivity**：dash 相关断言删（容量断言保留 split 口径）
+
+**PresetPicker**：整个文件删除（340 行，唯一用途是选预设）；`SettingsActivity` 的
+`showPresetSheet` 调用点删（预设不再切换——只有一套）；`PresetPicker.guessContentWidth/Height`
+若别处还用 → 挪进 SlotGrid 或留文件
+
+**SettingsActivity**：「桌面布局」卡改为打开「布局调整说明」或直接删（换布局入口没了）；
+DockMenu/其他处 `LayoutPreset.byId` 调用自动走唯一预设
+
+**Prefs**：`KEY_PRESET` 保留读取（兼容旧值，忽略即可）；`gridWeights`（dash 列宽行高）删
+
+## 3. 第三层 · 回归与文档
+
+- 装机全量回归：桌面（地图位/时间卡三档/媒体卡歌词窗口/小白条全套）、设置页无残留入口、
+  应用页/负一屏不受影响
+- `bash tools/checks/run.sh` 57 用例（registry_migrate 若引用 dash 断言则同步删）
+- 文档：README §4 新增「有界重写」决策节（为什么删三套预设+双记忆：用户固定横屏 usage、
+  四层耦合是修改成本本体）；交接文档 §2.1 版式事实表重写；PLAN 预设映射标注
+- dist 覆盖 + 提交
+
+---
+
+## 4. 明确保留（不要误删）
+
+- 小白条全套：拖比例（主分隔条）/ 拖行高（权重）/ 点一下交换（主分隔条）/ 长按恢复 /
+  档位吸附 / 上拉关闭 / 边缘小标签
+- 时间卡三档（盘/全/简）+ 关闭态 + 边缘小标签
+- 媒体卡歌词多行窗口 + 在线歌词引擎 + 三源
+- 开机守护 / 权限页 / 备份 / 主题 / 字号 / 壁纸
+- 车速/天气/导航回家上班组件
+
+---
+
+## 5. 验收标准
+
+1. 代码规模：LayoutPreset+SlotGrid+Prefs 合计净减 ≥ 600 行（dash/双记忆/选择器）
+2. 桌面观感与重写前一致（地图宽左 + 右列媒体/时间，间隙收紧态）
+3. 小白条五动作全通：拖比例、拖行高、点交换、长按复位、上拉关闭+小标签展开
+4. crash 0、checks 57 绿（或删除断言后同数全绿）
+5. 设置页无任何指向已删功能的入口

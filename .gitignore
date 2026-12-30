@@ -1,0 +1,38 @@
+# 构建产物（APK 可重编，不入库）
+build/
+app/build/
+dist/*.apk
+.gradle/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 本地环境与签名私钥（严禁入库）
+local.properties
+*.iml
+.idea/
+keystore/*.jks
+keystore/*.keystore
+*.jks
+*.keystore
+
+# 逆向/大文件工具目录（不入库）
+tools/reverse-scripts/
+*.apk
+*.idsig
+
+# 调试临时文件
+tmp_prefs.xml
+ui_dump*.xml
+tmp-reset/
+build_tmp.log
+build-out.txt
+shots/
+.shot/
+docs/*.png
+.font/
+build_*.png
+/weather_*.png
+bak/
+tmp/
+*.bak

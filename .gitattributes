@@ -1,0 +1,13 @@
+# m28 仓库治理：文本统一 CRLF（仓库约定 bareLF=0），二进制不转
+* text=auto eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+*.ttf binary
+*.otf binary
+*.apk binary
+*.keystore binary
+*.jks binary
+*.so binary
+*.webp binary

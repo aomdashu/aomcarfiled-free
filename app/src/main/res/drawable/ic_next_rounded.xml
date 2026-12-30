@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 下一首：上一首的水平镜像（挡线在右、三角朝右），由 ic_prev_rounded 镜像得到 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group android:scaleX="-1" android:translateX="24">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M5.5,6.2 C5.5,5.76 5.86,5.4 6.3,5.4 C6.74,5.4 7.1,5.76 7.1,6.2 L7.1,17.8 C7.1,18.24 6.74,18.6 6.3,18.6 C5.86,18.6 5.5,18.24 5.5,17.8 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M18.5,6.65 C18.5,5.94 17.71,5.5 17.11,5.88 L9.82,10.53 C9.27,10.88 9.27,11.68 9.82,12.03 L17.11,16.68 C17.71,17.06 18.5,16.62 18.5,15.91 Z" />
+    </group>
+</vector>

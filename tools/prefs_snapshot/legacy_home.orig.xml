@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="guard_at" value="1794285381657" />
+    <int name="wall_mode" value="3" />
+    <string name="guard_result">CANCELLED</string>
+    <boolean name="boot_auto_start_map" value="true" />
+    <int name="widget_alpha" value="60" />
+    <int name="night_mode" value="0" />
+    <string name="widgets">time,media</string>
+    <string name="time_apps_json">[&quot;cn.wayecai.leghome&quot;,&quot;com.netease.cloudmusic.iot&quot;]</string>
+    <boolean name="time_apps_enabled" value="true" />
+    <boolean name="time_nav_enabled" value="false" />
+    <long name="wall_rotation_at" value="1794300047805" />
+    <boolean name="strip_on" value="false" />
+    <string name="boot_tasks_event_json">{&quot;boot&quot;:&quot;kernel:4650fca6-a090-4a48-af1d-1dc57782513b&quot;,&quot;at&quot;:9972,&quot;runs&quot;:[{&quot;id&quot;:&quot;1ef90edb-5a00-49b9-bdb4-e7e1969256fc&quot;,&quot;pkg&quot;:&quot;com.netease.cloudmusic.iot&quot;,&quot;delay&quot;:0,&quot;due&quot;:9972,&quot;state&quot;:&quot;闂備浇顕у锕傦綖婢舵劖鍋ら柡鍥╁С閻掑﹥銇勮箛鎾跺⒈闁轰礁顑嗛妵鍕箳閸℃ぞ澹曢梺杞扮閻楁捇寮诲☉姘勃闁告挆灞炬闂備胶顭堢€涒晠鎮烽埡鍛摕婵炴垯鍨圭猾宥夋煙鐎电孝閻㈩垬鍔庣槐鎾存媴娴犲鎽甸梺鑽ゅ暀閸パ咁槺闂佸搫绋侀崢浠嬪吹閹烘鐓忛柛顐ｇ箖閹兼劙鏌ｉ幘鏉戝摵婵﹥妞藉畷銊︾節閸曨剙娅ч梻浣规偠閸斿酣寮拠鑼殾婵°倐鍋撴い顐ｇ矒閸┾偓妞ゆ巻鍋撴い顐㈢箲缁傛帞鈧綆浜為悿鈧俊鐐€栧濠氬磻閹剧粯鐓熼柟鐐綑閻忔挳鏌＄仦鍓р槈妞ゎ偅绻堥、妤呭礋绾版ê浜炬俊銈呭暞閸犳劙鏌ｅΔ鈧悧濠勪焊閿旈敮鍋撶憴鍕８闁稿海鏁婚妴浣糕槈濮楀棙鍍靛銈嗗焾閸嬪懘銆冩繝鍥ц摕?quot;}]}</string>
+    <boolean name="desk_guide_done" value="true" />
+    <string name="wall_files">wallpapers/wall_2dcea053-e704-4d03-90cd-492899900d4e_0.jpg</string>
+    <boolean name="ball_enabled" value="false" />
+    <int name="settings_tab" value="1" />
+    <long name="guard_boot_at" value="1794285381569" />
+    <int name="guard_fail_streak" value="0" />
+    <string name="layout_preset_l">split</string>
+    <string name="wall_file">wallpapers/wall_2dcea053-e704-4d03-90cd-492899900d4e_0.jpg</string>
+    <boolean name="stay_on" value="true" />
+    <int name="app_rows" value="2" />
+    <string name="music_package">com.netease.cloudmusic.iot</string>
+    <boolean name="cards_merged" value="true" />
+    <int name="time_apps_count" value="4" />
+    <boolean name="night_wall_darker" value="false" />
+    <string name="boot_tasks_json">[{&quot;id&quot;:&quot;1ef90edb-5a00-49b9-bdb4-e7e1969256fc&quot;,&quot;pkg&quot;:&quot;com.netease.cloudmusic.iot&quot;,&quot;enabled&quot;:true,&quot;delay&quot;:0}]</string>
+    <string name="split_row_w_l">0.331,0.669</string>
+    <string name="guard_detail">attempts=0 user-left</string>
+    <float name="layout_ratio_l" value="0.68" />
+    <string name="map_package">com.autonavi.amapauto</string>
+    <float name="ball_x" value="0.26605505" />
+    <float name="ball_y" value="0.6729264" />
+    <int name="bar_dp" value="72" />
+</map>

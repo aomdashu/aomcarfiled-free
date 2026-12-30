@@ -1,0 +1,20 @@
+== legacy 桌面 运行记录报告 ==
+time=11-11 15:43:11.613
+version=0.4.0-mce
+device=vivo V2245A sdk=32 board=V2245A
+uptime=451min
+pss_now=64366KB
+total_mem=5949MB avail=4822MB
+
+---- runtime.log ----
+11-11 15:34:09.007 start v0.4.0-mce sdk=32 vivo V2245A
+11-11 15:34:09.045 ac HomeActivity
+11-11 15:35:00.070 ac SettingsActivity
+11-11 15:35:32.404 export-tap
+11-11 15:35:32.423 export /storage/emulated/0/Android/data/cn.wayecai.leghome/files/leghome_runtime_report.txt
+11-11 15:40:23.788 start v0.4.0-mce sdk=32 vivo V2245A
+11-11 15:40:23.819 ac HomeActivity
+11-11 15:43:02.040 start v0.4.0-mce sdk=32 vivo V2245A
+11-11 15:43:02.068 ac HomeActivity
+11-11 15:43:05.095 ac SettingsActivity
+11-11 15:43:11.613 export-tap

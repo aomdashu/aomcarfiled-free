@@ -1,0 +1,13 @@
+{
+  "weatherMoved": true,
+  "connectionsPreserved": true,
+  "cityCancelUnchanged": true,
+  "maintenanceCorrect": true,
+  "nightSwitchSaves": true,
+  "nightSwitchRestores": true,
+  "ballSwitchSaves": true,
+  "ballSwitchRestores": true,
+  "aboutNoSystemSettings": true,
+  "systemSettingsOpens": true,
+  "accessibilityNewName": true
+}

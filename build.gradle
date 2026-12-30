@@ -1,0 +1,22 @@
+// legacy 桌面（独立重写分支）根构建脚本。
+// 与 2026-10-20 车机工程同档：AGP 7.4.2 + Gradle 7.6.4 + JDK 17，本机已有完整缓存。
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.4.2'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.buildDir
+}

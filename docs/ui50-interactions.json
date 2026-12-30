@@ -1,0 +1,11 @@
+{
+  "default-tap-opens-desktop-settings": true,
+  "picker-cancel-keeps-default": true,
+  "picker-saves-selected-package": true,
+  "selected-package-opens-system-settings": true,
+  "reset-default-clears-association": true,
+  "reset-default-opens-desktop-settings": true,
+  "short-left-drag-no-launch": true,
+  "vertical-drag-no-launch": true,
+  "time-face-right-swipe-opens-garden": true
+}
